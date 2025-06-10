@@ -1,3 +1,5 @@
+Note: This is an archived version of the NMRlipids Databank.
+
 # NMRlipids Databank 
 This is the NMRlipids databank &mdash; a community-driven catalogue containing atomistic MD simulations of biologically relevant lipid membranes emerging from the [NMRlipids open collaboration](http://nmrlipids.blogspot.com/2021/03/second-online-meeting-on-nmrlipids.html). 
 
