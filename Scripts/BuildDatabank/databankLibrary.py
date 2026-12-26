@@ -13,6 +13,7 @@ from io import BufferedReader
 import socket, urllib, logging
 import shutil
 from urllib.error import HTTPError
+from urllib.parse import quote
 
 import matplotlib.pyplot as plt
 from tqdm import tqdm
@@ -1194,7 +1195,7 @@ def resolve_doi_url(doi: str, validate_uri: bool = True) -> str:
     res = "https://doi.org/" + doi
 
     if validate_uri:
-        socket.setdefaulttimeout(10)  # seconds
+        socket.setdefaulttimeout(30)  # seconds
         _ = urllib.request.urlopen(res)
     return res
 
@@ -1219,11 +1220,17 @@ def resolve_download_file_url(doi: str, fi_name: str, validate_uri: bool = True)
     """
     if "zenodo" in doi.lower():
         zenodo_entry_number = doi.split(".")[2]
-        uri = "https://zenodo.org/record/" + zenodo_entry_number + "/files/" + fi_name
+        uri = (
+            "https://zenodo.org/api/records/"
+            + zenodo_entry_number
+            + "/files/"
+            + quote(fi_name, safe="")
+            + "/content"
+        )
 
         # check if ressource exists, may throw exception
         if validate_uri:
-            socket.setdefaulttimeout(10)  # seconds
+            socket.setdefaulttimeout(30)  # seconds
             res = urllib.request.urlopen(uri)
         return uri
     else:
@@ -1263,7 +1270,7 @@ def download_resource_from_uri(
 
     # check if dest path already exists
     if not override_if_exists and os.path.isfile(dest):
-        socket.setdefaulttimeout(10)  # seconds
+        socket.setdefaulttimeout(30)  # seconds
 
         # compare filesize
         fi_size = urllib.request.urlopen(uri).length  # download size
@@ -1276,7 +1283,7 @@ def download_resource_from_uri(
             )
 
     # download
-    socket.setdefaulttimeout(10)  # seconds
+    socket.setdefaulttimeout(30)  # seconds
 
     url_size = urllib.request.urlopen(uri).length  # download size
 
