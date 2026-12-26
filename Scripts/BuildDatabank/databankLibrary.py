@@ -1266,7 +1266,7 @@ def download_resource_from_uri(
                 self.total = tsize
             return self.update(b * bsize - self.n)
 
-    fi_name = uri.split("/")[-1]
+    fi_name = os.path.basename(dest)
 
     # check if dest path already exists
     if not override_if_exists and os.path.isfile(dest):
@@ -1274,7 +1274,10 @@ def download_resource_from_uri(
 
         # compare filesize
         fi_size = urllib.request.urlopen(uri).length  # download size
-        if fi_size == os.path.getsize(dest):
+        if fi_size is None:
+            logger.info(f"{dest}: file already exists, remote size unavailable; skipping")
+            return
+        elif fi_size == os.path.getsize(dest):
             logger.info(f"{dest}: file already exists, skipping")
             return
         else:
@@ -1295,7 +1298,7 @@ def download_resource_from_uri(
     # check if the file is fully downloaded
     size = os.path.getsize(dest)
 
-    if url_size != size:
+    if url_size is not None and url_size != size:
         raise Exception(f"downloaded filsize mismatch ({size}/{url_size} B)")
 
 
