@@ -1,0 +1,25 @@
+DOI: 10.5281/zenodo.16494033
+TRJ: NVT48.trr
+TPR: NVT48.tpr
+EDR: NVT48.edr
+SOFTWARE: gromacs
+PREEQTIME: 0
+TIMELEFTOUT: 50
+TEMPERATURE: 298.15
+COMPOSITION:
+  DPPC:
+    NAME: DPPC
+    MAPPING: mappingDPPCslipid.yaml
+  SOL:
+    NAME: OPC
+    MAPPING: mappingOPC3water.yaml
+TOP: topol.top
+TYPEOFSYSTEM: lipid monolayer
+SYSTEM: DPPC monolayer at 48 Angstrom^2 per lipid, OPC3 water
+SOFTWARE_VERSION: null
+FF: Slipids 2020 with OPC3 water
+FF_SOURCE: Slipids website and OPC3 water model parameters in the Zenodo record
+FF_DATE: 2020
+DIR_WRK: /tmp/nmrlipids_databank
+AUTHORS_CONTACT: Alexey Nesterenko; Fabian Suárez Lestón; Markus S. Miettinen
+BATCHID: DPPC_OPC3_SLIPIDS

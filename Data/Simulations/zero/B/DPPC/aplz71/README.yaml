@@ -24,6 +24,7 @@ COMPOSITION:
 DIR_WRK: /home/lara/Databank
 PUBLICATION: null
 AUTHORS_CONTACT: comcon1
+BATCHID: DPPC_Berger_localhost
 SYSTEM: 100DPPC_2772SOL_300K_Berger
 SOFTWARE_VERSION: 5.1-beta
 FF: OPLSAA-compatible Berger-DPPC-06

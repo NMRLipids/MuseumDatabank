@@ -13,6 +13,7 @@ from io import BufferedReader
 import socket, urllib, logging
 import shutil
 from urllib.error import HTTPError
+from urllib.parse import quote
 
 import matplotlib.pyplot as plt
 from tqdm import tqdm
@@ -1194,7 +1195,7 @@ def resolve_doi_url(doi: str, validate_uri: bool = True) -> str:
     res = "https://doi.org/" + doi
 
     if validate_uri:
-        socket.setdefaulttimeout(10)  # seconds
+        socket.setdefaulttimeout(30)  # seconds
         _ = urllib.request.urlopen(res)
     return res
 
@@ -1219,11 +1220,17 @@ def resolve_download_file_url(doi: str, fi_name: str, validate_uri: bool = True)
     """
     if "zenodo" in doi.lower():
         zenodo_entry_number = doi.split(".")[2]
-        uri = "https://zenodo.org/record/" + zenodo_entry_number + "/files/" + fi_name
+        uri = (
+            "https://zenodo.org/api/records/"
+            + zenodo_entry_number
+            + "/files/"
+            + quote(fi_name, safe="")
+            + "/content"
+        )
 
         # check if ressource exists, may throw exception
         if validate_uri:
-            socket.setdefaulttimeout(10)  # seconds
+            socket.setdefaulttimeout(30)  # seconds
             res = urllib.request.urlopen(uri)
         return uri
     else:
@@ -1259,15 +1266,18 @@ def download_resource_from_uri(
                 self.total = tsize
             return self.update(b * bsize - self.n)
 
-    fi_name = uri.split("/")[-1]
+    fi_name = os.path.basename(dest)
 
     # check if dest path already exists
     if not override_if_exists and os.path.isfile(dest):
-        socket.setdefaulttimeout(10)  # seconds
+        socket.setdefaulttimeout(30)  # seconds
 
         # compare filesize
         fi_size = urllib.request.urlopen(uri).length  # download size
-        if fi_size == os.path.getsize(dest):
+        if fi_size is None:
+            logger.info(f"{dest}: file already exists, remote size unavailable; skipping")
+            return
+        elif fi_size == os.path.getsize(dest):
             logger.info(f"{dest}: file already exists, skipping")
             return
         else:
@@ -1276,7 +1286,7 @@ def download_resource_from_uri(
             )
 
     # download
-    socket.setdefaulttimeout(10)  # seconds
+    socket.setdefaulttimeout(30)  # seconds
 
     url_size = urllib.request.urlopen(uri).length  # download size
 
@@ -1288,7 +1298,7 @@ def download_resource_from_uri(
     # check if the file is fully downloaded
     size = os.path.getsize(dest)
 
-    if url_size != size:
+    if url_size is not None and url_size != size:
         raise Exception(f"downloaded filsize mismatch ({size}/{url_size} B)")
 
 
@@ -1647,8 +1657,8 @@ def _calc_reflectivity(dens, z, qz_range, w_dens, gradient_order, norm, qc):
             Re[i] = np.nan
             continue
         qzp = (qz ** 2 - qc ** 2) ** 0.5
-        Re[i] = np.trapz(DDens * np.cos((qz * qzp) ** 0.5 * z), z)
-        Im[i] = np.trapz(DDens * np.sin((qz * qzp) ** 0.5 * z), z)
+        Re[i] = np.trapezoid(DDens * np.cos((qz * qzp) ** 0.5 * z), z)
+        Im[i] = np.trapezoid(DDens * np.sin((qz * qzp) ** 0.5 * z), z)
         cq[i] = abs((qz - qzp) / (qz + qzp))
 
     Re /= w_dens

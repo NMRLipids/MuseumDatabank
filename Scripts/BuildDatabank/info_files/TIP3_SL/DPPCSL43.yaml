@@ -1,0 +1,25 @@
+DOI: 10.5281/zenodo.16465409
+TRJ: NVT43.trr
+TPR: NVT43.tpr
+EDR: NVT43.edr
+SOFTWARE: gromacs
+PREEQTIME: 0
+TIMELEFTOUT: 50
+TEMPERATURE: 298.15
+COMPOSITION:
+  DPPC:
+    NAME: DPPC
+    MAPPING: mappingDPPCslipid.yaml
+  SOL:
+    NAME: SOL
+    MAPPING: mappingTIP3PwaterSlipids.yaml
+TOP: topol.top
+TYPEOFSYSTEM: lipid monolayer
+SYSTEM: DPPC monolayer at 43 Angstrom^2 per lipid, TIP3P water
+SOFTWARE_VERSION: null
+FF: Slipids 2020 with TIP3P water
+FF_SOURCE: Slipids website and TIP3P water model parameters in the Zenodo record
+FF_DATE: 2020
+DIR_WRK: /tmp/nmrlipids_databank
+AUTHORS_CONTACT: "Alexey Nesterenko; Fabian Su\xE1rez Lest\xF3n; Markus S. Miettinen"
+BATCHID: DPPC_TIP3_SLIPIDS
